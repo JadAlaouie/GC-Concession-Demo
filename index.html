@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Cinemas Concession Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <header class="card hero">
+      <img src="assets/grand_cinemas_logo.png" alt="Grand Cinemas" class="hero-logo" />
+      <div>
+        <h1>Concession Stock Calculator</h1>
+        <p>
+          Clean planning tool: enter stock in kg, define grams per box for each size,
+          then calculate usage and remaining stock.
+        </p>
+      </div>
+    </header>
+
+    <section class="card top-grid">
+      <div>
+        <h2>1. Upload Excel Data</h2>
+        <p class="muted">
+          Use your own file anytime. The app looks for columns like
+          <strong>Ingredient, Stock_kg, Small_g, Medium_g, Large_g</strong>
+          and plan columns like <strong>Small_boxes, Medium_boxes, Large_boxes</strong>.
+        </p>
+        <div class="actions-row">
+          <input id="excelFile" type="file" accept=".xlsx,.xls" />
+          <button id="downloadTemplateBtn" class="btn ghost">Download Template</button>
+        </div>
+        <p id="uploadMessage" class="status"></p>
+      </div>
+
+      <div>
+        <h2>2. Production Plan (Boxes)</h2>
+        <div class="plan-grid">
+          <label>
+            <span>Small Boxes</span>
+            <input id="smallBoxes" type="number" min="0" step="1" value="0" />
+          </label>
+          <label>
+            <span>Medium Boxes</span>
+            <input id="mediumBoxes" type="number" min="0" step="1" value="0" />
+          </label>
+          <label>
+            <span>Large Boxes</span>
+            <input id="largeBoxes" type="number" min="0" step="1" value="0" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>3. Ingredients Setup</h2>
+          <p class="muted">Edit stock and grams-per-box values directly.</p>
+        </div>
+        <div class="actions-row">
+          <button id="addIngredientBtn" class="btn ghost">Add Ingredient</button>
+          <button id="resetBtn" class="btn">Reset Default</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="ingredientsTable">
+          <thead>
+            <tr>
+              <th>Ingredient</th>
+              <th>Stock (kg)</th>
+              <th>Small (g/box)</th>
+              <th>Medium (g/box)</th>
+              <th>Large (g/box)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="actions-row end">
+        <button id="calculateBtn" class="btn primary">Calculate</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Results</h2>
+      <div id="summaryCards" class="summary-grid"></div>
+      <div class="table-wrap">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th>Ingredient</th>
+              <th>Stock (kg)</th>
+              <th>Needed (kg)</th>
+              <th>Remaining (kg)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
